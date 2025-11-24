@@ -72,7 +72,7 @@ const Register = () => {
       if (password !== confirmPassword) {
         throw new Error("Passwords do not match");
       }
-      const passwordRegex = /^(?=.*[A-Z])(?=.*[!@#$%^&*(),.?\":{}|<>]).{12,}$/;
+      const passwordRegex = /^(?=.*[A-Z])(?=.*[!@#$%^&*(),.?":{}|<>]).{12,}$/;
       if (!passwordRegex.test(password)) {
         throw new Error(
           "Password must be at least 12 characters, include one uppercase letter and one special character"
@@ -112,7 +112,7 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen w-full overflow-hidden lg:grid lg:grid-cols-[1fr_minmax(480px,560px)]">
+    <div className="min-h-screen w-full overflow-hidden lg:grid lg:grid-cols-[1fr_minmax(480px,560px)] mt-20">
       {/* Left — Blue Hero */}
       <div className="relative hidden lg:block">
         <img

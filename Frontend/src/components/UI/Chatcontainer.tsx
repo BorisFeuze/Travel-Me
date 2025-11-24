@@ -88,6 +88,7 @@ const ChatContainer = ({
   const handleSendMessage = async (
     e:
       | React.MouseEvent<HTMLImageElement>
+      | React.MouseEvent<HTMLButtonElement>
       | React.KeyboardEvent<HTMLInputElement>
   ): Promise<null | undefined> => {
     e.preventDefault();
@@ -236,12 +237,13 @@ const ChatContainer = ({
           />
           <button
             type="button"
-            onClick={(e) => handleSendMessage(e as any)}
+            onClick={(e: React.MouseEvent<HTMLButtonElement>) => handleSendMessage(e)}
             className="p-2 rounded-full bg-pink-600 hover:bg-pink-700 text-white transition"
             aria-label="Send"
           >
             <Send className="w-5 h-5" />
           </button>
+
         </div>
       </div>
     </div>

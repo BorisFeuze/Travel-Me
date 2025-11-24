@@ -8,9 +8,9 @@ import Continents from "./Continents";
 import Requiredskills from "./Requiredskills";
 import Joinus from "./Joinus";
 import Footer from "./Footer";
-import JobByContinent from "./JobByContinent";
 import JobCard from "./JobCard";
 import JobFilterCard from "./JobFilterCard";
+import InfoBox from "./InfoBox";
 export { default as ChatContainer } from "./Chatcontainer";
 
 export { default as Sidebar } from "./Sidebar";
@@ -27,8 +27,8 @@ export {
   TopHosts,
   Continents,
   Requiredskills,
-  JobByContinent,
   Joinus,
   Footer,
   JobFilterCard,
+  InfoBox,
 };

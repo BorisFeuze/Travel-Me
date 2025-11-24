@@ -91,7 +91,7 @@ const Chat = () => {
   // }, [socket, selectedUser]);
 
   return (
-    <div className="w-full min-h-dvh overflow-x-hidden px-4 py-4 md:px-8 md:py-8">
+    <div className="w-full min-h-dvh overflow-x-hidden px-4 py-8 md:px-8 md:py-12 mt-12">
       <div
         className={`mx-auto max-w-[1440px] h-[calc(100dvh-2rem)] md:h-[calc(100dvh-4rem)]
                     grid grid-cols-1 md:grid-cols-[340px_minmax(0,1fr)] md:gap-x-8 xl:gap-x-12

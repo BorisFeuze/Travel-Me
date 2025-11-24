@@ -1,10 +1,9 @@
 import { Outlet, useLocation } from "react-router";
 import { ToastContainer } from "react-toastify";
 import { AuthProvider, UserProvider, useAuth } from "@/context";
-import RightPanel from "@/components/UI/RightPanel";
 import VolunteerInfoBox from "@/components/UI/VolunteerInfoBox";
 import Sidebar from "@/components/UI/Navbar";
-import { useState } from "react";
+
 
 const RootLayout = () => {
   return (
@@ -19,7 +18,6 @@ const RootLayout = () => {
 const LayoutContent = () => {
   const location = useLocation();
   const isHome = location.pathname === "/";
-  const [isRightOpen, setIsRightOpen] = useState(true);
 
   const { user } = useAuth();
   const role = Array.isArray(user?.roles) ? user!.roles[0] : undefined;
@@ -27,31 +25,18 @@ const LayoutContent = () => {
 
   return (
     <>
-      {/* 👇 sidebar fissa e stretta */}
+
+  <div className="flex h-screen overflow-hidden ">
+
+    <main className="flex-1 overflow-y-auto relative">
       <Sidebar />
 
-      <div className="flex h-screen bg-white overflow-hidden">
-        {/* 👇 spazio per la sidebar: stessa larghezza della sidebar */}
-        <main
-          className="
-            flex-1 overflow-y-auto bg-white relative 
-            pl-[72px]   /* larghezza sidebar */
-          "
-        >
-          {/* padding interno lo gestisci tu */}
-          <div className="relative w-[100%] m-auto p-7 sm:p-10 lg:p-16 ">
-            {isHome && !isHost && <VolunteerInfoBox />}
-            <Outlet />
-          </div>
-        </main>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {isHome && !isHost && <VolunteerInfoBox />}
+      <Outlet />
+      </div>
 
-        {/* pannello destro solo host in home */}
-        {isHome && isHost && (
-          <RightPanel
-            isOpen={isRightOpen}
-            onToggle={() => setIsRightOpen((p) => !p)}
-          />
-        )}
+    </main>
 
         <ToastContainer
           position="bottom-right"

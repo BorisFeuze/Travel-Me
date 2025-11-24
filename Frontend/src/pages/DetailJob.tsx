@@ -87,8 +87,8 @@ const DetailJob = () => {
     );
   
   return (
-  <div className="min-h-screen bg-gradient-to-b from-blue-50 to-purple-50 p-4 sm:p-6 md:p-10 flex justify-center">
-    <div className="w-full max-w-5xl bg-white rounded-xl sm:rounded-2xl shadow-2xl p-4 sm:p-6 md:p-10">
+  <div className="min-h-screen p-4 sm:p-6 md:p-10 flex justify-center">
+    <div className="w-full max-w-5xl bg-white rounded-xl sm:rounded-2xl shadow-2xl p-4 sm:p-6 md:p-10 mt-15">
       {/* TITLE + HOST */}
       <div className="flex flex-col sm:flex-row justify-between items-start gap-4 sm:gap-0">
         <div className="flex-1">
