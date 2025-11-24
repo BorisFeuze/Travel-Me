@@ -259,8 +259,8 @@ const HostAccount = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-10 pb-8 px-4 sm:px-6 lg:px-8">
-      <div className="mx-auto px-6 space-y-6">
+    <div className="min-h-screen pt-10 pb-8 px-4 sm:px-6 lg:px-8 mt-13">
+      <div className="mx-auto space-y-6">
         <h1 className="mx-auto w-full max-w-7xl text-center text-4xl font-bold text-gray-900">
           Host Account Details
         </h1>
@@ -630,12 +630,24 @@ const HostAccount = () => {
           <div className="col-span-full w-full flex items-center justify-center mt-4 mb-4">
             <button
               type="button"
-              className="inline-flex items-center justify-center rounded-xl bg-black px-8 py-3 text-white text-sm font-medium shadow-sm hover:bg-lime-600 focus:outline-none focus:ring-2 focus:ring-black/20 disabled:opacity-50"
+              className="
+                inline-flex items-center justify-center
+                rounded-2xl px-8 py-3
+                text-sm font-medium
+                bg-black text-white
+                shadow-md border border-blue-300
+                hover:bg-blue-400 hover:shadow-lg
+                active:scale-[0.98]
+                transition-all duration-200
+                focus:outline-none focus:ring-2 focus:ring-blue-300/50
+                disabled:opacity-50
+              "
               onClick={handleSave}
               disabled={isSaving}
             >
               {isSaving ? "Saving..." : "Save Changes"}
             </button>
+
           </div>
         </section>
 

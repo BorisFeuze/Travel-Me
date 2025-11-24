@@ -18,7 +18,7 @@ const TopHosts = () => {
     (async () => {
       try {
         const dataUsers = await getUsers();
-        const filteredHost = dataUsers.users.filter((u: any) =>
+        const filteredHost = dataUsers.users.filter((u: { roles: string[] }) =>
           u.roles.includes("host")
         );
         setDisplayedHosts(filteredHost);
@@ -36,7 +36,7 @@ const TopHosts = () => {
         <div className="mx-auto max-w-6xl">
           <div className="mb-6 flex items-center justify-between">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-wide text-indigo-500">
+              <p className="text-sm font-semibold uppercase tracking-wide text-blue-400">
                 Discover
               </p>
               <h2 className="text-2xl font-bold text-slate-900">Top Hosts</h2>
@@ -46,7 +46,7 @@ const TopHosts = () => {
             {Array.from({ length: 4 }).map((_, i) => (
               <div
                 key={i}
-                className="w-64 shrink-0 rounded-3xl border border-slate-200 bg-white/80 p-4 shadow-sm"
+                className="w-64 shrink-0 rounded-3xl border border-slate-200 bg-white/70 backdrop-blur-md p-4 shadow-sm animate-pulse"
               >
                 <div className="mb-3 h-10 w-10 rounded-full bg-slate-200" />
                 <div className="mb-2 h-4 w-32 rounded bg-slate-200" />
@@ -81,9 +81,9 @@ const TopHosts = () => {
     <section id="TopHosts" className="mx-auto w-full px-4 pt-16 pb-12">
       <div className="max-w-full">
         {/* Header */}
-        <div className="mb-8 flex items-end justify-between gap-4">
+        <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-indigo-500">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-400">
               Community
             </p>
             <h2 className="mt-1 text-3xl font-bold text-slate-900">
@@ -97,23 +97,20 @@ const TopHosts = () => {
         </div>
 
         {/* Cards scrollable */}
-        <div className="relative">
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-10" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-10" />
-
-          <div className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-3 p-5">
+        <div className="relative mt-8">
+          <div className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-3 px-1">
             {displayedHosts.map((h, index) => {
-              const isTopHost = index < 3; // primi 3 = Top Host
+              const isTopHost = index < 3;
 
               return (
                 <Link
                   key={h._id}
                   to={`/host/${h._id}`}
-                  className="group relative flex w-64 shrink-0 snap-start flex-col rounded-3xl border border-slate-200 bg-white/80 p-5 text-left shadow-sm ring-1 ring-black/[0.02] transition-transform transition-shadow hover:-translate-y-1 hover:border-indigo-200 hover:shadow-lg"
+                  className="group relative flex w-64 shrink-0 snap-start flex-col rounded-3xl border border-slate-200 bg-white/70 backdrop-blur-md p-5 text-left shadow-sm ring-1 ring-black/[0.02] hover:shadow-lg hover:border-blue-400"
                 >
-                  {/* Badge: primi 3 = ⭐ Top Host, gli altri = Host */}
+                  {/* Badge */}
                   {isTopHost ? (
-                    <span className="mb-3 inline-flex items-center gap-1 rounded-full bg-indigo-50 px-3 py-1 text-[11px] font-medium border text-indigo-600">
+                    <span className="mb-3 inline-flex items-center gap-1 rounded-full bg-blue-50 px-3 py-1 text-[11px] font-medium border text-blue-600">
                       ⭐ Top Host
                     </span>
                   ) : (
@@ -131,15 +128,15 @@ const TopHosts = () => {
                   </div>
 
                   <div className="mt-auto flex items-center justify-between pt-2 text-xs text-slate-400">
-                    <span className="font-medium text-slate-500 group-hover:text-indigo-600">
+                    <span className="font-medium text-slate-500 group-hover:text-blue-400">
                       View Profile
                     </span>
-                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 text-[10px] transition group-hover:border-indigo-300 group-hover:text-indigo-600">
+                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 text-[10px] transition group-hover:border-blue-300 group-hover:text-blue-400">
                       →
                     </span>
                   </div>
 
-                  <div className="pointer-events-none absolute inset-0 -z-10 rounded-3xl bg-gradient-to-br from-indigo-500/0 via-indigo-500/0 to-indigo-500/0 opacity-0 blur-2xl transition group-hover:opacity-100 group-hover:from-indigo-500/10 group-hover:via-indigo-500/5 group-hover:to-indigo-500/0" />
+                  <div className="pointer-events-none absolute inset-0 -z-10 rounded-3xl bg-gradient-to-br from-blue-400/0 via-blue-400/0 to-blue-400/0 opacity-0 blur-2xl transition group-hover:opacity-30 group-hover:from-blue-400/10 group-hover:via-blue-400/5 group-hover:to-blue-400/0" />
                 </Link>
               );
             })}

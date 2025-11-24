@@ -9,7 +9,6 @@ import {
   DetailJob,
   VolunteerAccount,
   HostAccount,
-  Opportunities,
   DisplayHost,
   DetailContinent,
   DetailSkill,
@@ -26,7 +25,6 @@ function App() {
           <Route index element={<Home />} />
           <Route path="login" element={<Login />} />
           <Route path="register" element={<Registration />} />
-          <Route path="opportunities" element={<Opportunities />} />
           <Route path="host/:id" element={<DisplayHost />} />
           <Route path="job/:id" element={<DetailJob />} />
 

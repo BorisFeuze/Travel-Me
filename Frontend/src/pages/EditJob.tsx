@@ -271,7 +271,7 @@ const EditJob = () => {
     );
 
   return (
-    <div className="min-h-screen bg-linear-to-b from-blue-50 to-purple-50 p-6 flex flex-col lg:flex-row gap-8">
+    <div className="min-h-screen p-6 flex flex-col lg:flex-row gap-8 mt-16">
       {/* IMAGE GALLERY */}
       <div className="w-full lg:w-1/3 flex flex-col items-center">
         <div
